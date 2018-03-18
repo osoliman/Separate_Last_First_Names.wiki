@@ -1,30 +1,33 @@
 #Welcome to the Separate_Last_First_Names wiki!
 
 #If you've a dataset in which first and last names are concatenated and you want to split them, here's the solution.
+#This was a real problem with student names when I exported student names as .csv file from Canvas (Learning Management System) for the class I'm TAing at Harvard. We needed to have student names in "First Last" format but the exported file was "Last.First".
 
-#Create the dataframe
+#1-Create the dataframe
 ```
 Names <- c("Soliman,Omar","Mahmoud,Hussein","Ali,Hassan")
 Omar <- data.frame(Names)
 ```
 
-#Split the last and first name
+#2-Split the last and first name
 ```
 separate(Omar,Names,c("Last","First"),sep=",")
 ```
 
-#Create a new dataframe for containing 2 columns (Last and First) instead of one column (Last,First)
+#3-Create a new dataframe for containing 2 columns (Last and First) instead of one column (Last,First)
 ```
 NewOmar <- data.frame(separate(Omar,Names,c("Last","First"),sep=","))
 ```
 
-#Merging the first and last name
+#4-Merging the first and last name
 ```
 NewOmar$Names <- paste(NewOmar$First,NewOmar$Last)
 ```
 
-#Replacing the old format (Last,First) with the new format (first last)
+#5-Replacing the old format (Last,First) with the new format (first last)
 ```
 Omar$Names <- NewOmar$Names
 ```
+
+#In step 4, you can directly write Omar$Names instead of NewOmar$Names
 

@@ -1,6 +1,7 @@
 #Welcome to the Separate_Last_First_Names wiki!
 
 #If you've a dataset in which first and last names are concatenated and you want to split them, here's the solution.
+
 #This was a real problem with student names when I exported student names as .csv file from Canvas (Learning Management System) for the class I'm TAing at Harvard. We needed to have student names in "First Last" format but the exported file was "Last.First".
 #This solution uses function ```separate``` of the library ```tidyr```.
 
